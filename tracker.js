@@ -7,7 +7,8 @@ function createTracker(fileName) {
             const data = fs.readFileSync(fileName, "utf-8"); // returns a STRING
             expenses = JSON.parse(data); 
         } catch(e) {
-            console.log("here is the error: "+ e)
+            console.error("Failed to read expenses file: " + e.message);
+            throw e //fail loadly option b
         }
         
     }
@@ -44,7 +45,6 @@ function createTracker(fileName) {
         expenses.pop()
         const data  = JSON.stringify(expenses)
         fs.writeFileSync(fileName, data);
-
     }
 
     return {add: add, list: list, total: total,summary: summary, remove: remove}

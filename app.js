@@ -67,7 +67,8 @@ const t3 = createTracker("expenses.json");
 switch (command){
     case 'add' : 
         t3.add(args[1],Number(args[2]));
-        // console.log(t3.list())
+        //t3.add('Bmw',10000);
+        console.log(t3.list())
     break;
     case 'list' :
         console.log(t3.list());
