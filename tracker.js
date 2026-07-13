@@ -7,8 +7,13 @@ function createTracker(fileName) {
             const data = fs.readFileSync(fileName, "utf-8"); // returns a STRING
             expenses = JSON.parse(data); 
         } catch(e) {
-            console.error("Failed to read expenses file: " + e.message);
-            throw e //fail loadly option b
+            // console.error("Failed to read expenses file: " + e.message);
+            const backupName = fileName + "." + Date.now() + ".broken"
+            fs.renameSync(fileName,backupName)
+            console.error(`Could not parse ${fileName} (${e.message}). ` +
+                `Backed it up as ${backupName} and starting fresh.`)
+            expenses = []
+
         }
         
     }
