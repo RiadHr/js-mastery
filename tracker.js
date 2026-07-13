@@ -34,12 +34,9 @@ function createTracker(fileName) {
     }
 
     function total(){
-        let sum = 0;
-        for (let expense of expenses ){
-            // console.log("expense: "+expense+"\nexpense.label: "+expense.label+"\nexpense.amount: "+expense.amount);
-            sum = sum + expense.amount;
-        }
-        return sum;
+        return expenses.reduce((sum,expense) => sum + expense.amount ,0)
+
+        // return expenses.reduce((sum, expense,expenses)=>sum + expense.amount)
     }
 
     function summary(){
@@ -52,7 +49,16 @@ function createTracker(fileName) {
         fs.writeFileSync(fileName, data);
     }
 
-    return {add: add, list: list, total: total,summary: summary, remove: remove}
+    function expensesOver(min){
+        return expenses.filter((expense)=> expense.amount >= Number(min))
+    }
+
+    function labels() {
+        return expenses.map((expense) => expense.label)
+    }
+
+
+    return {add: add, list: list, total: total,summary: summary, remove: remove, expensesOver: expensesOver, labels: labels }
 
 }
 

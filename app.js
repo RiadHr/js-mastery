@@ -79,6 +79,13 @@ switch (command){
     case 'remove':
         console.log(t3.remove())
     break;
+    case 'expensesOver':
+        console.log(typeof(args[1]))
+        console.log(t3.expensesOver(args[1]))
+    break;
+    case 'labels':
+        console.log(t3.labels())
+    break;
     default :
     console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
 }
