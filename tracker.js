@@ -50,15 +50,18 @@ function createTracker(fileName) {
     }
 
     function expensesOver(min){
-        return expenses.filter((expense)=> expense.amount >= Number(min))
+        return expenses.filter((expense)=> expense.amount > Number(min))
     }
 
     function labels() {
         return expenses.map((expense) => expense.label)
     }
 
+    function totalOver(min){
+        return expenses.filter((expense)=> expense.amount > Number(min)).reduce((sum,expense)=> sum + expense.amount, 0)
+    }
 
-    return {add: add, list: list, total: total,summary: summary, remove: remove, expensesOver: expensesOver, labels: labels }
+    return {add: add, list: list, total: total,summary: summary, remove: remove, expensesOver: expensesOver, labels: labels, totalOver: totalOver }
 
 }
 

@@ -86,6 +86,9 @@ switch (command){
     case 'labels':
         console.log(t3.labels())
     break;
+    case 'totalOver':
+        console.log(t3.totalOver(args[1]))
+    break;
     default :
     console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
 }
