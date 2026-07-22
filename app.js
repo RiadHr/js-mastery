@@ -57,41 +57,66 @@ import {createTracker} from "./tracker.js"
 
 // Milestone 3 — Persistence with fs (the payoff)
 
-const args = process.argv.slice(2);
-console.log(args);
+// const args = process.argv.slice(2);
+// // console.log("arguments : " +process.argv+"\n========\n");
 
-let command = args[0]
-const t3 = createTracker("expenses.json");
-
-
-switch (command){
-    case 'add' : 
-        t3.add(args[1],Number(args[2]));
-        //t3.add('Bmw',10000);
-        console.log(t3.list())
-    break;
-    case 'list' :
-        console.log(t3.list());
-    break;
-    case 'total':
-        console.log(t3.total());
-    break;
-    case 'remove':
-        console.log(t3.remove())
-    break;
-    case 'expensesOver':
-        console.log(typeof(args[1]))
-        console.log(t3.expensesOver(args[1]))
-    break;
-    case 'labels':
-        console.log(t3.labels())
-    break;
-    case 'totalOver':
-        console.log(t3.totalOver(args[1]))
-    break;
-    default :
-    console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
-}
+// let command = args[0]
+// const t3 = createTracker("expenses.json");
 
 
-    
+// switch (command){
+//     case 'add' : 
+//         // t3.add(args[1],Number(args[2]));
+//         t3.add({label : args[1],amount : Number(args[2])});
+//         //t3.add('Bmw',10000);
+//         console.log(t3.list())
+//     break;
+//     case 'list' :
+//         console.log(t3.list());
+//     break;
+//     case 'total':
+//         console.log(t3.total());
+//     break;
+//     case 'remove':
+//         console.log(t3.remove())
+//     break;
+//     case 'expensesOver':
+//         console.log(typeof(args[1]))
+//         console.log(t3.expensesOver(args[1]))
+//     break;
+//     case 'labels':
+//         console.log(t3.labels())
+//     break;
+//     case 'totalOver':
+//         console.log(t3.totalOver(args[1]))
+//     break;
+//     case 'addTag':
+//         console.log(t3.addTag(args[1],args[2]))
+//     break;
+//     default :
+//     console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
+// }
+
+// function blockFor3Seconds() {
+//     const start = Date.now();
+//     while (Date.now() - start < 3000) {
+//         console.log("now : " + Date.now() +" start : "+ start)
+//         // spin here, doing nothing, for 3 seconds
+//     }
+// }
+
+// console.log("A");
+// blockFor3Seconds();
+// console.log("B");
+
+// const t0 = Date.now();
+// console.log("1 at", Date.now() - t0, "ms");
+
+// setTimeout(() => console.log("2 at", Date.now() - t0, "ms"), 0);
+
+// blockFor3Seconds();   // no console.log inside it this time!
+
+// console.log("3 at", Date.now() - t0, "ms");
+
+
+

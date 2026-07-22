@@ -23,8 +23,9 @@ function createTracker(fileName) {
 
     // let expenses = [] milestone 1
     
-    function add(label,amount){
-        expenses.push({label,amount});
+    function add(expense){
+        const {label, amount} = expense
+        expenses.push({label, amount});
         const data = JSON.stringify(expenses);                   // array → string
         fs.writeFileSync(fileName, data);
     }
@@ -61,7 +62,12 @@ function createTracker(fileName) {
         return expenses.filter((expense)=> expense.amount > Number(min)).reduce((sum,expense)=> sum + expense.amount, 0)
     }
 
-    return {add: add, list: list, total: total,summary: summary, remove: remove, expensesOver: expensesOver, labels: labels, totalOver: totalOver }
+    function addTag(index, category){
+        const original = expenses[index]
+        return {...original,category}
+    }
+
+    return {add: add, list: list, total: total,summary: summary, remove: remove, expensesOver: expensesOver, labels: labels, totalOver: totalOver, addTag: addTag }
 
 }
 
