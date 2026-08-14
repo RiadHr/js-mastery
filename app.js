@@ -1,4 +1,7 @@
+import { promises, resolve } from "node:dns"
 import {createTracker} from "./tracker.js"
+import { access } from "node:fs"
+import { rejects } from "node:assert"
 
 //Task: createTracker() — Milestone 1
 
@@ -57,45 +60,45 @@ import {createTracker} from "./tracker.js"
 
 // Milestone 3 — Persistence with fs (the payoff)
 
-// const args = process.argv.slice(2);
-// // console.log("arguments : " +process.argv+"\n========\n");
+const args = process.argv.slice(2);
+// console.log("arguments : " +process.argv+"\n========\n");
 
-// let command = args[0]
-// const t3 = createTracker("expenses.json");
+let command = args[0]
+const t3 = createTracker("expenses.json");
 
 
-// switch (command){
-//     case 'add' : 
-//         // t3.add(args[1],Number(args[2]));
-//         t3.add({label : args[1],amount : Number(args[2])});
-//         //t3.add('Bmw',10000);
-//         console.log(t3.list())
-//     break;
-//     case 'list' :
-//         console.log(t3.list());
-//     break;
-//     case 'total':
-//         console.log(t3.total());
-//     break;
-//     case 'remove':
-//         console.log(t3.remove())
-//     break;
-//     case 'expensesOver':
-//         console.log(typeof(args[1]))
-//         console.log(t3.expensesOver(args[1]))
-//     break;
-//     case 'labels':
-//         console.log(t3.labels())
-//     break;
-//     case 'totalOver':
-//         console.log(t3.totalOver(args[1]))
-//     break;
-//     case 'addTag':
-//         console.log(t3.addTag(args[1],args[2]))
-//     break;
-//     default :
-//     console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
-// }
+switch (command){
+    case 'add' : 
+        // t3.add(args[1],Number(args[2]));
+        t3.add({label : args[1],amount : Number(args[2])});
+        //t3.add('Bmw',10000);
+        console.log(t3.list())
+    break;
+    case 'list' :
+        console.log(t3.list());
+    break;
+    case 'total':
+        console.log(t3.total());
+    break;
+    case 'remove':
+        console.log(t3.remove())
+    break;
+    case 'expensesOver':
+        console.log(typeof(args[1]))
+        console.log(t3.expensesOver(args[1]))
+    break;
+    case 'labels':
+        console.log(t3.labels())
+    break;
+    case 'totalOver':
+        console.log(t3.totalOver(args[1]))
+    break;
+    case 'addTag':
+        console.log(t3.addTag(args[1],args[2]))
+    break;
+    default :
+    console.log("choose between add, list , total for example : npm app.js add 'taxi' 500")
+}
 
 // function blockFor3Seconds() {
 //     const start = Date.now();
@@ -117,6 +120,24 @@ import {createTracker} from "./tracker.js"
 // blockFor3Seconds();   // no console.log inside it this time!
 
 // console.log("3 at", Date.now() - t0, "ms");
+
+
+
+// function wait(sec) {
+//     return new Promise(
+//         (resolve, reject) => {
+//             console.log("promises")
+//             setTimeout(()=> {
+//                 resolve()
+//                 console.log("Timeout")
+//             },sec)
+//         }
+//     )
+// }
+
+// console.log("start")
+// wait(2000).then(()=> console.log("2 seconds later"))
+// console.log("end")
 
 
 

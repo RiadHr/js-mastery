@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import fs from "node:fs/promises"
+import { existsSync } from "node:fs";
 
 function createTracker(fileName) {
     let expenses =[]
@@ -13,7 +15,6 @@ function createTracker(fileName) {
             console.error(`Could not parse ${fileName} (${e.message}). ` +
                 `Backed it up as ${backupName} and starting fresh.`)
             expenses = []
-
         }
         
     }
@@ -22,6 +23,7 @@ function createTracker(fileName) {
     // }
 
     // let expenses = [] milestone 1
+    
     
     function add(expense){
         const {label, amount} = expense
