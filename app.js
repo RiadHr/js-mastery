@@ -65,12 +65,13 @@ const args = process.argv.slice(2);
 
 let command = args[0]
 const t3 = createTracker("expenses.json");
+await t3.load()
 
 
 switch (command){
     case 'add' : 
         // t3.add(args[1],Number(args[2]));
-        t3.add({label : args[1],amount : Number(args[2])});
+        await t3.add({label : args[1],amount : Number(args[2])});
         //t3.add('Bmw',10000);
         console.log(t3.list())
     break;
@@ -81,7 +82,7 @@ switch (command){
         console.log(t3.total());
     break;
     case 'remove':
-        console.log(t3.remove())
+        await console.log(t3.remove())
     break;
     case 'expensesOver':
         console.log(typeof(args[1]))
