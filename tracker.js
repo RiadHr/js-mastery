@@ -31,6 +31,7 @@ function createTracker(fileName) {
                 expenses = JSON.parse(data)
             }
             catch(e) {
+                console.log("error : "+ e)
                 const backupname = fileName + "." + Date.now()+ ".broken"
                 renameSync(fileName,backupname)
                 console.error(`Could not parse ${fileName} (${e.message}). ` +
@@ -42,7 +43,7 @@ function createTracker(fileName) {
     
     
     async function add(expense){
-        throw new Error("boom")
+        // throw new Error("boom")
         const {label, amount} = expense
         expenses.push({label, amount});
         const data = JSON.stringify(expenses);                   // array → string
@@ -66,7 +67,7 @@ function createTracker(fileName) {
     async function remove() {
         expenses.pop()
         const data  = JSON.stringify(expenses)
-        fs.writeFile(fileName, data);
+        await fs.writeFile(fileName, data);
     }
 
     function expensesOver(min){
